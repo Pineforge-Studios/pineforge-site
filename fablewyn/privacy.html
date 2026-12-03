@@ -17,10 +17,10 @@
 
   <main>
     <section class="section">
-      <p><strong>Effective date:</strong> October 7, 2026<br>
+      <p><strong>Effective date:</strong> December 3, 2026<br>
       <strong>Developer:</strong> Pineforge Studios</p>
       <h2>The Short Version</h2>
-      <p>Fablewyn has no accounts, no ads, no analytics, and no user database. Your reading progress is stored on your device. The app goes online for two things only: downloading narration audio, and talking to Google Play when you buy or restore a purchase. Neither carries your name, your email, or an account of ours.</p>
+      <p>Fablewyn has no accounts, no ads, no analytics, and no user database. Your reading progress is stored on your device. The app goes online for two things only: downloading narration audio, and talking to Google Play to show prices, handle purchases and restores, and check what your account owns. Neither carries your name, your email, or an account of ours.</p>
     </section>
 
     <section class="section">
@@ -43,15 +43,19 @@
 
     <section class="section">
       <h2>Narration Audio</h2>
-      <p>The stories included with the app come with their narration already built in, so they play with no internet connection at all. Narration for the remaining stories is downloaded from Google Cloud Storage the first time you play them (by default over Wi-Fi only; you can allow mobile data in the app's settings). The audio is cached on your device so it is only downloaded once.</p>
-      <p>This is an ordinary file download — no account, token, or personal information is attached to it. Like any app using Google's Firebase download service, the request names the app and the version of the download software, never you. As with any download, your device's IP address is visible to Google's servers as part of standard internet communication. Nothing about which story you opened is recorded or associated with you.</p>
+      <p>Ten stories are free, and their narration is built into the app. It plays with no internet connection and requires no separate narration download.</p>
+      <p>Narration for every other story is downloaded to your device. Fablewyn has used two ways of delivering it, and which one applies depends on the build of the app you have installed. You can tell them apart by what the app does: with Google Play Asset Delivery it shows you the size of a download and waits for you to tap Download; with Firebase Cloud Storage, narration downloads when you play it.</p>
+      <p><strong>Google Play Asset Delivery.</strong> Narration comes through Google Play, as one download for each story. You start each download yourself, and the app shows its size first. By default the app asks for a download on Wi-Fi only; you can choose cellular data for a single story, or allow cellular data for all downloads in the app's settings. Google Play carries out the download. To do that, Google Play receives the request for that story's narration files, along with the app's version, and it handles device details as part of delivering them, under its own terms. Pineforge Studios does not receive the device metadata that Google Play collects for narration delivery, and nothing is sent to Pineforge Studios. Because Google Play carries out the download, Fablewyn's control has limits: if Fablewyn is closed, or stopped by Android, while a story is downloading, Google Play may finish that one story, even if your phone switches to cellular data. Builds that use this method have a Remove button for each downloaded story, under About → Narration &amp; Downloads.</p>
+      <p><strong>Firebase Cloud Storage.</strong> Narration is downloaded from Google Cloud Storage, through Google's Firebase download service, the first time you play it (by default over Wi-Fi only; you can allow cellular data in the app's settings). This is an ordinary file download: no account, token, or personal information is attached to it. The request names the file, the app, and the version of the download software. As with any download, your device's IP address is visible to Google's servers as part of standard internet communication. This method is being retired.</p>
+      <p>With either method, Pineforge Studios does not use narration download requests to track readers or to keep a history of what anyone reads.</p>
+      <p>Downloaded narration stays available offline for as long as it is stored on your device. It may need to be downloaded again if it is removed, or after an app update.</p>
       <p>Narration audio is produced by Pineforge Studios ahead of time using ElevenLabs voice technology. The app itself never communicates with ElevenLabs, and no user data is ever sent to them.</p>
     </section>
 
     <section class="section">
       <h2>In-App Purchases</h2>
       <p>Fablewyn offers optional one-time purchases that permanently unlock additional stories and story packs. There is no subscription and nothing recurring. Purchases are processed entirely by Google Play — the developer does not receive or store payment information.</p>
-      <p>The app receives confirmation from Google Play that a purchase has been completed in order to unlock the content. What you own is stored on your device and with your Google Play account, not on any server operated by Pineforge Studios. Restoring purchases on a new device is handled by Google Play. To show prices and confirm what you own, the app connects to Google Play when it starts and when you buy or restore a purchase; that exchange is governed by Google's privacy policy.</p>
+      <p>The app receives confirmation from Google Play that a purchase has been completed in order to unlock the content. What you own is stored on your device and with your Google Play account, not on any server operated by Pineforge Studios. Restoring purchases on a new device is handled by Google Play. To show prices and confirm what you own, the app connects to Google Play when it starts, each time you return to it, and when you buy or restore a purchase; that exchange is governed by Google's privacy policy. If Google Play stops listing a purchase on your account, for example after a refund, the app locks it again; Restore purchases brings back anything your account still owns.</p>
     </section>
 
     <section class="section">
@@ -66,7 +70,7 @@
 
     <section class="section">
       <h2>Data Security</h2>
-      <p>Narration downloads and Google Play purchases use encrypted connections (HTTPS). Because story data and progress are stored locally on your device, you retain control over that data. Fablewyn does not maintain a central database of user information.</p>
+      <p>Google Play purchases use encrypted connections (HTTPS). Narration delivered through Google Play is transferred by Google Play itself. Narration downloaded from Firebase Cloud Storage uses HTTPS. Because story data and progress are stored locally on your device, you retain control over that data. Fablewyn does not maintain a central database of user information.</p>
     </section>
 
     <section class="section">
