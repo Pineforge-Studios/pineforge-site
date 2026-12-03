@@ -20,17 +20,18 @@
       <p><strong>Effective date:</strong> December 3, 2026<br>
       <strong>Developer:</strong> Pineforge Studios</p>
       <h2>The Short Version</h2>
-      <p>Fablewyn has no accounts, no ads, no analytics, and no user database. Your reading progress is stored on your device. The app goes online for two things only: downloading narration audio, and talking to Google Play to show prices, handle purchases and restores, and check what your account owns. Neither carries your name, your email, or an account of ours.</p>
+      <p>Fablewyn has no accounts and no ads. Pineforge Studios operates no user database and does not track readers. Your reading progress is stored on your device. The app goes online to download narration audio, and to talk to Google Play to show prices, handle purchases and restores, and check what your account owns. Neither of those carries your name, your email, or an account of ours. In addition, the Google software that handles purchases automatically sends Google short technical reports about how it is working. Those reports go to Google; Pineforge Studios does not receive them. They are described under "Google's Automatic Billing Diagnostics" below.</p>
     </section>
 
     <section class="section">
       <h2>Information We Collect</h2>
-      <p><strong>None.</strong> Fablewyn does not require accounts and does not collect personal information such as your name, email address, or contact information. There is no user database, no cloud profile, no login, and no Fablewyn identifier that follows you between sessions or devices.</p>
+      <p><strong>Pineforge Studios operates no user database, does not track readers, and does not receive the billing diagnostics described below.</strong> Fablewyn does not require an account and does not ask for your name, email address, or contact information. There is no cloud profile, no login, and no Fablewyn identifier that follows you between sessions or devices.</p>
+      <p>One thing is sent automatically by Google's software inside the app, and it goes to Google: technical reports about billing. See "Google's Automatic Billing Diagnostics" below.</p>
     </section>
 
     <section class="section">
       <h2>Local Storage</h2>
-      <p>Fablewyn stores the following information only on your device:</p>
+      <p>Fablewyn stores the following information on your device:</p>
       <ul>
         <li>Story progress and visited scenes</li>
         <li>Unlocked endings</li>
@@ -38,7 +39,7 @@
         <li>App preferences</li>
         <li>Downloaded narration audio (cached so it isn't re-downloaded)</li>
       </ul>
-      <p>Fablewyn never sends this data to Pineforge Studios or to any server we operate. If Android backup is turned on for your phone, Android may include your progress, endings, purchase state and preferences in the backup it keeps in your own Google account, so they can be restored on a new device. Downloaded narration audio is never included. That backup is managed by Android and Google under your account settings, and Pineforge Studios cannot see it. Uninstalling the app deletes the data on your device; a backup in your Google account follows Google's own rules.</p>
+      <p>Fablewyn never sends this data to Pineforge Studios or to any server we operate. If Android backup is turned on for your phone, Android may include your progress, endings, purchase state and preferences in the backup it keeps in your own Google account, so they can be restored on a new device. Downloaded narration audio is never included. The backup can also include the small file in which Google's billing software holds reports that are waiting to be sent. That backup is managed by Android and Google under your account settings, and Pineforge Studios cannot see it. Uninstalling the app deletes the data on your device; a backup in your Google account follows Google's own rules.</p>
     </section>
 
     <section class="section">
@@ -49,38 +50,58 @@
       <p><strong>Firebase Cloud Storage.</strong> Narration is downloaded from Google Cloud Storage, through Google's Firebase download service, the first time you play it (by default over Wi-Fi only; you can allow cellular data in the app's settings). This is an ordinary file download: no account, token, or personal information is attached to it. The request names the file, the app, and the version of the download software. As with any download, your device's IP address is visible to Google's servers as part of standard internet communication. This method is being retired.</p>
       <p>With either method, Pineforge Studios does not use narration download requests to track readers or to keep a history of what anyone reads.</p>
       <p>Downloaded narration stays available offline for as long as it is stored on your device. It may need to be downloaded again if it is removed, or after an app update.</p>
-      <p>Narration audio is produced by Pineforge Studios ahead of time using ElevenLabs voice technology. The app itself never communicates with ElevenLabs, and no user data is ever sent to them.</p>
+      <p>Narration audio is produced by Pineforge Studios ahead of time using ElevenLabs voice technology. The app contains no ElevenLabs software and is not designed to contact ElevenLabs, and Pineforge Studios sends them no user data.</p>
     </section>
 
     <section class="section">
       <h2>In-App Purchases</h2>
       <p>Fablewyn offers optional one-time purchases that permanently unlock additional stories and story packs. There is no subscription and nothing recurring. Purchases are processed entirely by Google Play — the developer does not receive or store payment information.</p>
-      <p>The app receives confirmation from Google Play that a purchase has been completed in order to unlock the content. What you own is stored on your device and with your Google Play account, not on any server operated by Pineforge Studios. Restoring purchases on a new device is handled by Google Play. To show prices and confirm what you own, the app connects to Google Play when it starts, each time you return to it, and when you buy or restore a purchase; that exchange is governed by Google's privacy policy. If Google Play stops listing a purchase on your account, for example after a refund, the app locks it again; Restore purchases brings back anything your account still owns.</p>
+      <p>The app receives confirmation from Google Play that a purchase has been completed in order to unlock the content. What you own is stored on your device and with your Google Play account, not on any server operated by Pineforge Studios. Restoring purchases on a new device is handled by Google Play. To show prices and confirm what you own, the app connects to Google Play when it starts, each time you return to it, and when you buy or restore a purchase; that exchange is governed by <a href="https://policies.google.com/privacy">Google's privacy policy</a>. If Google Play stops listing a purchase on your account, for example after a refund, the app locks it again; Restore purchases brings back anything your account still owns.</p>
+      <p>Separately from purchases themselves, Google's billing software sends Google its own technical reports. They are described in the next section.</p>
     </section>
 
     <section class="section">
-      <h2>Nothing Else Goes Online</h2>
-      <p>Fablewyn makes no other internet requests. Its fonts, and the narration for the stories included with the app, are built into the app itself.</p>
+      <h2>Google's Automatic Billing Diagnostics</h2>
+      <p>To handle purchases, Fablewyn includes Google's own software, the Google Play Billing Library. That software automatically sends Google short technical reports about how it is working, when a network connection permits. In our testing this happened about once each time the app was started, whether or not anything was bought. Fablewyn has no setting that turns it off, and we have not found one that Google offers to app developers.</p>
+      <p>We examined the version of Google's software that is in the app. A report can include:</p>
+      <ul>
+        <li>the app's name and version, and the version of Google's billing software</li>
+        <li>which billing step ran, whether it worked and how long it took, and, if it failed, an error code and a short technical message</li>
+        <li>your device's make and model, its Android version and its system software build</li>
+        <li>the language and region your device is set to, your time zone's offset, the network code of the mobile carrier that issued your SIM, and the kind of network connection in use</li>
+        <li>the time of the report, how long your device had been running since it was last switched on, and a random number that is made new each time the app starts</li>
+      </ul>
+      <p>As with any internet request, Google's servers also see your device's IP address.</p>
+      <p>In the version we examined, the report format has no dedicated field for your name, your email address, your Google account, an advertising ID or a device serial number, and no dedicated field for what you bought, what it cost, or any payment detail. The software does not ask Android for your location, and Fablewyn does not tell it which stories you open or read. A report about a failed billing step can, however, carry a short technical message written by Google Play. We cannot see the reports, and we do not know what those messages contain.</p>
+      <p>The reports go directly from the app to Google over an encrypted connection (HTTPS). Pineforge Studios does not receive them, cannot see them, and cannot delete them. Google's published notes say this information is used to improve the billing software and to provide better support for errors. What Google does with the reports, and how long it keeps them, is governed by <a href="https://policies.google.com/privacy">Google's privacy policy</a>; we do not know how long that is.</p>
+      <p>Reports waiting to be sent are held in a small file on your device, and are removed from it once Google's server accepts them. Google's software is configured with an age limit of seven days for reports that are still waiting; we cannot say exactly when it removes one that has passed that limit.</p>
+    </section>
+
+    <section class="section">
+      <h2>Other Internet Use</h2>
+      <p>Fablewyn is not designed to go online for anything other than narration audio, Google Play purchases, and the automatic billing diagnostics described above, and we are not aware of any other connection it makes. Its fonts, and the narration for the stories included with the app, are built into the app itself.</p>
+      <p>Fablewyn includes software from Google and other providers that we did not write. If we learn that any of it sends information this policy does not describe, we will update the policy.</p>
     </section>
 
     <section class="section">
       <h2>Analytics and Tracking</h2>
-      <p>Fablewyn does not use analytics, tracking tools, advertising identifiers, crash reporting, or behavioral monitoring. The app does not track how you play stories or collect usage metrics.</p>
+      <p>Pineforge Studios does not use analytics, tracking tools, advertising identifiers, crash reporting, or behavioral monitoring in Fablewyn. We do not track how you play stories or collect usage metrics, and we operate no service that receives information about how you use the app.</p>
+      <p>One thing in the app does report automatically, and it is Google's, not ours: the billing diagnostics described above. They are reports about Google's billing software, sent to Google. Google Play's Data safety form asks developers to classify what the software in their apps sends. Technical reports used to monitor how software is performing and to diagnose errors fall under the purpose that form calls "Analytics," so that is the category these reports belong to, even though Pineforge Studios runs no analytics of its own.</p>
     </section>
 
     <section class="section">
       <h2>Data Security</h2>
-      <p>Google Play purchases use encrypted connections (HTTPS). Narration delivered through Google Play is transferred by Google Play itself. Narration downloaded from Firebase Cloud Storage uses HTTPS. Because story data and progress are stored locally on your device, you retain control over that data. Fablewyn does not maintain a central database of user information.</p>
+      <p>Google Play purchases use encrypted connections (HTTPS). Narration delivered through Google Play is transferred by Google Play itself. Narration downloaded from Firebase Cloud Storage uses HTTPS. Google's automatic billing diagnostics are sent over an encrypted connection (HTTPS). Because story data and progress are stored locally on your device, you retain control over that data. Fablewyn does not maintain a central database of user information.</p>
     </section>
 
     <section class="section">
       <h2>Children's Privacy</h2>
-      <p>Fablewyn is not directed at children under the age of 13. The app collects no personal information from anyone, including children.</p>
+      <p>Fablewyn is not directed at children under the age of 13. Pineforge Studios operates no user database, does not track readers, and does not receive the billing diagnostics, whoever is using the app. Google's billing software reports automatically, as described above, when a network connection permits.</p>
     </section>
 
     <section class="section">
       <h2>Changes to This Policy</h2>
-      <p>This privacy policy may be updated from time to time if features of the app change. Updates will be reflected by revising the effective date at the top of this document.</p>
+      <p>This privacy policy may be updated from time to time if features of the app change, or if we learn something new about the software it includes. Updates will be reflected by revising the effective date at the top of this document.</p>
     </section>
 
     <section class="section">
